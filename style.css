@@ -1,0 +1,110 @@
+:root {
+    --bg-color: linear-gradient(135deg, #fffafa 0%, #ffeef4 100%);
+    --card-bg: linear-gradient(145deg, #fff0f5 0%, #ffe4e1 100%);
+    --text-color: #c71585;
+    --btn-bg: #ffffff;
+    --border-color: #ffdae9;
+    --shadow-color: rgba(214, 51, 132, 0.1);
+}
+
+.dark-mode {
+    --bg-color: linear-gradient(135deg, #2d0014 0%, #1a000a 100%);
+    --card-bg: linear-gradient(145deg, #4a041a 0%, #2d0014 100%);
+    --text-color: #ffe3ec;
+    --btn-bg: #5e0b26;
+    --border-color: #7d1238;
+    --shadow-color: rgba(0, 0, 0, 0.5);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-color); 
+    color: var(--text-color);
+    min-height: 100vh;
+    transition: background 0.5s ease, color 0.5s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 300px 420px 300px;
+    gap: 25px;
+    width: 95%;
+    max-width: 1200px;
+}
+
+.song-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 25px; 
+    padding: 25px;
+    /* Fixed the typo here: --shadow-color */
+    box-shadow: 6px 6px 12px var(--shadow-color), 
+                -6px -6px 12px rgba(255, 255, 255, 0.5);
+    display: flex; 
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    color: var(--text-color);
+    transition: all 0.5s ease;                  
+}
+
+.dark-mode .song-card {
+    box-shadow: 0 10px 30px rgba(255, 51, 132, 0.2);
+}
+
+.song-item-btn, .controls button, #genre-filter, .header {
+    background: var(--btn-bg); 
+    color: var(--text-color);    
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#theme-btn {
+    width: 40px; 
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 50%; 
+    background: var(--btn-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 1.2rem; 
+}
+
+/* Hovers updated to be professional in both modes */
+.song-item-btn:hover, .controls button:hover, #theme-btn:hover {
+    filter: brightness(0.9); /* Makes it slightly darker than the current background */
+    transform: translateY(-2px);
+}
+
+#card-img {
+    width: 100%;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border: 3px solid white;
+    background-color: #333; 
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+
+#all-songs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+    padding: 10px;
+}
